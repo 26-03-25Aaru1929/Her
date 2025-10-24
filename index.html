@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎂 Happy Birthday! 🎆</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at bottom, #000428, #004e92);
+      color: white;
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      min-height: 200vh;
+      overflow-y: auto;
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 3rem;
+      margin-top: 20vh;
+      color: #ffccff;
+      text-shadow: 0 0 20px #ff66ff, 0 0 40px #ff00cc;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ff80bf, 0 0 30px #ff00cc; }
+      to { text-shadow: 0 0 20px #ff4dd2, 0 0 60px #ff00cc; }
+    }
+
+    .sub {
+      font-size: 1.4rem;
+      margin-top: 10px;
+      color: #ffebf9;
+    }
+
+    #fireworksCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+
+    button {
+      background: #ff4081;
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      font-size: 1.1rem;
+      border-radius: 40px;
+      margin-top: 30px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #e91e63;
+    }
+
+    #hidden-message, #slideshow-section, #final-message {
+      display: none;
+      margin-top: 25px;
+      font-size: 1.3rem;
+      color: #fff0f6;
+      animation: fadeIn 2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .slideshow-container {
+      position: relative;
+      max-width: 600px;
+      margin: 40px auto;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+    }
+
+    .active-slide {
+      display: block;
+      animation: fade 1.5s;
+    }
+
+    @keyframes fade {
+      from { opacity: 0.4; }
+      to { opacity: 1; }
+    }
+
+    #more-message {
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fireworksCanvas"></canvas>
+  <h1>🎉 Happy Birthday Shikha! 🎂</h1>
+  <p class="sub">Wishing you a day filled with light, laughter, and unforgettable moments!</p>
+
+  <!-- 🎁 Surprise Button -->
+  <button onclick="revealSurprise()">Click for a Surprise 🎁</button>
+
+  <!-- 🎵 Background Music -->
+  <audio id="birthday-audio" src="song.mp3" loop></audio>
+
+  <div id="slideshow-section">
+    <div class="slideshow-container">
+      <img class="slide active-slide" src="Img 2.png" alt="slide1">
+      <img class="slide" src="img4.jpg" alt="slide2">
+      <img class="slide" src="img10.jpg" alt="slide3">
+      <img class="slide" src="img8.jpg" alt="slide4">
+      <img class="slide" src="img7.jpg" alt="slide5">
+      <img class="slide" src="img5.jpg" alt="slide6">
+      <img class="slide" src="iimg.jpg" alt="slide7">
+    </div>
+    <button id="more-message" onclick="showMessage()">💌For You </button>
+  </div>
+
+  <div id="final-message">
+    <p>🌟 Happy Birthday Dory. 
+       Ye ek chota sa gift tumhare liye meri taraf se .💕
+      Dory you are like a sunlight who spreads happiness wherever you go , you always make me happy so much , I pray to Krishna Ji that he always keeps you happy and cheerful. Hmesha Muskurati rho Dory , CUTE lgti ho bhut jydaa..
+      You are so caring , gentle , understanding and so Gorgeous.
+      Dory tumhe pta nhi ki tum kitni special ho . 
+      Wo song hai n ki "Jra kbhi meri nazar se khud ko dekh bhi 
+      hai chaand me daag bhi na tujh me ek bhi...." tum pr ache se suit krta hai.
+      Tum hoti ho to acha lgta hai bhut. Tumhari baatein sunna , tumhara daatna sb acha lgta hai .
+       Kai baar mann krta hai ki tum bolti rho aur mai bas tumhe dekhta rhu..
+        Dory you deserve all the best things in the world.
+                          
+                          <br>    Your Aaru💕 </br>     
+    </p>
+  </div>
+
+  <script>
+    // 🎇 Fireworks animation
+    const canvas = document.getElementById("fireworksCanvas");
+    const ctx = canvas.getContext("2d");
+    let fireworks = [];
+
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+    window.addEventListener("resize", () => {
+      canvas.width = innerWidth;
+      canvas.height = innerHeight;
+    });
+
+    class Firework {
+      constructor(x, y, color) {
+        this.x = x; this.y = y; this.color = color;
+        this.particles = [];
+        for (let i = 0; i < 40; i++) {
+          this.particles.push({
+            x, y,
+            angle: Math.random() * 2 * Math.PI,
+            speed: Math.random() * 5 + 2,
+            radius: Math.random() * 2,
+            alpha: 1
+          });
+        }
+      }
+      update() {
+        this.particles.forEach(p => {
+          p.x += Math.cos(p.angle) * p.speed;
+          p.y += Math.sin(p.angle) * p.speed;
+          p.alpha -= 0.015;
+        });
+        this.particles = this.particles.filter(p => p.alpha > 0);
+      }
+      draw() {
+        this.particles.forEach(p => {
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = this.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+      }
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      ctx.fillStyle = "rgba(0,0,0,0.2)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      fireworks.forEach(f => { f.update(); f.draw(); });
+      fireworks = fireworks.filter(f => f.particles.length > 0);
+    }
+    animate();
+
+    setInterval(() => {
+      const x = Math.random() * canvas.width;
+      const y = Math.random() * canvas.height * 0.6;
+      const colors = ["#ff4081", "#00e5ff", "#ffff00", "#76ff03", "#ff9100"];
+      fireworks.push(new Firework(x, y, colors[Math.floor(Math.random() * colors.length)]));
+    }, 600);
+
+    // 🎊 Confetti
+    function createConfetti() {
+      const confetti = document.createElement("div");
+      confetti.classList.add("confetti");
+      document.body.appendChild(confetti);
+      confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 70%)`;
+      confetti.style.left = `${Math.random() * 100}vw`;
+      confetti.style.animationDuration = `${3 + Math.random() * 5}s`;
+      confetti.style.opacity = Math.random();
+      setTimeout(() => confetti.remove(), 8000);
+    }
+    setInterval(createConfetti, 150);
+
+    // 🎁 Reveal slideshow + autoplay music
+    function revealSurprise() {
+      const section = document.getElementById("slideshow-section");
+      const audio = document.getElementById("birthday-audio");
+
+      section.style.display = "block";
+      section.scrollIntoView({ behavior: "smooth" });
+
+      // start slideshow and music immediately
+      startSlideshow();
+      audio.volume = 0.7;
+      audio.play();
+    }
+
+    // 🎞️ Slideshow logic
+    let slideIndex = 0;
+    function startSlideshow() {
+      const slides = document.querySelectorAll(".slide");
+      setInterval(() => {
+        slides[slideIndex].classList.remove("active-slide");
+        slideIndex = (slideIndex + 1) % slides.length;
+        slides[slideIndex].classList.add("active-slide");
+      }, 2000);
+    }
+
+    // 💌 Final message
+    function showMessage() {
+      document.getElementById("final-message").style.display = "block";
+      document.getElementById("final-message").scrollIntoView({ behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
